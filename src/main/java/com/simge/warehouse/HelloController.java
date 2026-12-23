@@ -3,6 +3,8 @@ package com.simge.warehouse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController          // 1: bu sınıf web isteklerine cevap verir
 public class HelloController {
@@ -25,6 +27,11 @@ public class HelloController {
           @GetMapping("/products")
     public List<Product> getProducts() {
             return productRepository.findAll();
+    }
+
+        @PostMapping("/products")
+    public Product addProduct(@RequestBody Product product) {
+        return productRepository.save(product);
     }
 }
     
