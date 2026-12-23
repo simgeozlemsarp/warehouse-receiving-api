@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 
 @RestController          // 1: bu sınıf web isteklerine cevap verir
 public class HelloController {
@@ -28,9 +29,9 @@ public class HelloController {
     public List<Product> getProducts() {
             return productRepository.findAll();
     }
-
+       
         @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct( @Valid @RequestBody Product product) {
         return productRepository.save(product);
     }
 }
