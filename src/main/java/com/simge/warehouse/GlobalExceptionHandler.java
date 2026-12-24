@@ -20,4 +20,9 @@ public class GlobalExceptionHandler {
           .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
         return errors;
     }
+        @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleConflict(IllegalStateException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }

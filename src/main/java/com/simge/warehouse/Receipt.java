@@ -20,6 +20,9 @@ public class Receipt {
 
     private LocalDateTime receivedAt;
 
+    @Enumerated(EnumType.STRING)                 // YENİ
+    private ReceiptStatus status;                // YENİ
+
     protected Receipt() {
     }
 
@@ -27,6 +30,7 @@ public class Receipt {
         this.product = product;
         this.quantity = quantity;
         this.receivedAt = LocalDateTime.now();
+        this.status = ReceiptStatus.PENDING;     // YENİ
     }
 
     public Long getId() {
@@ -43,5 +47,17 @@ public class Receipt {
 
     public LocalDateTime getReceivedAt() {
         return receivedAt;
+    }
+
+    public ReceiptStatus getStatus() {           // YENİ
+        return status;
+    }
+
+    public void approve() {                      // YENİ
+        if (this.status == ReceiptStatus.APPROVED) {
+            throw new IllegalStateException("Bu koli zaten onaylandı");
+        }
+        this.status = ReceiptStatus.APPROVED;
+        this.product.increaseStock(this.quantity);
     }
 }

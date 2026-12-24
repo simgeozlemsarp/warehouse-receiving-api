@@ -14,10 +14,14 @@ public class ReceiptController {
 
     private final ReceiptRepository receiptRepository;
     private final ProductRepository productRepository;
+    private final ReceiptService receiptService;                     // YENİ
 
-    public ReceiptController(ReceiptRepository receiptRepository, ProductRepository productRepository) {
+    public ReceiptController(ReceiptRepository receiptRepository,
+                             ProductRepository productRepository,
+                             ReceiptService receiptService) {        // YENİ
         this.receiptRepository = receiptRepository;
         this.productRepository = productRepository;
+        this.receiptService = receiptService;                        // YENİ
     }
 
     @GetMapping
@@ -30,6 +34,11 @@ public class ReceiptController {
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ürün bulunamadı"));
 
-                return receiptRepository.save(new Receipt(product, request.quantity()));
+        return receiptRepository.save(new Receipt(product, request.quantity()));
     }
-}
+
+       @PutMapping("/{id}/approve")
+    public Receipt approveReceipt(@PathVariable Long id) {
+        return receiptService.approve(id);
+    }      
+}          

@@ -44,5 +44,10 @@ public class Product {
     public Long getId() {
     return id;
 }
-
+    public void increaseStock(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Artış miktarı pozitif olmalı");
+        }
+        this.stock = this.stock + amount;
+    }
 }
