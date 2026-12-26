@@ -53,7 +53,7 @@ function App() {
   return (
     <div>
       <h1>Depo Mal Kabul</h1>
-      {error && <p>{error}</p>}
+     {error && <p className="error">{error}</p>}
       <SummaryCards products={products} receipts={receipts} />
       <ProductTable products={products} />
       <ReceiptTable receipts={receipts} onApprove={approve} />

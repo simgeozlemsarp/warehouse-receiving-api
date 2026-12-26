@@ -1,3 +1,4 @@
+import './ReceiptForm.css'
 import { useState } from 'react'
 
 function ReceiptForm({ products, onSave }) {
@@ -11,22 +12,24 @@ function ReceiptForm({ products, onSave }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div>
       <h2>Yeni koli</h2>
-      <select value={productId} onChange={e => setProductId(e.target.value)}>
-        <option value="">Ürün seç</option>
-        {products.map(product => (
-          <option key={product.id} value={product.id}>{product.name}</option>
-        ))}
-      </select>
-      <input
-        type="number"
-        placeholder="Adet"
-        value={quantity}
-        onChange={e => setQuantity(e.target.value)}
-      />
-      <button type="submit">Kaydet</button>
-    </form>
+      <form className="receipt-form" onSubmit={handleSubmit}>
+        <select value={productId} onChange={e => setProductId(e.target.value)}>
+          <option value="">Ürün seç</option>
+          {products.map(product => (
+            <option key={product.id} value={product.id}>{product.name}</option>
+          ))}
+        </select>
+        <input
+          type="number"
+          placeholder="Adet"
+          value={quantity}
+          onChange={e => setQuantity(e.target.value)}
+        />
+        <button type="submit">Kaydet</button>
+      </form>
+    </div>
   )
 }
 

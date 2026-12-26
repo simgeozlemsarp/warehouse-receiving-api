@@ -1,0 +1,39 @@
+.receipt-form {
+  display: flex;
+  gap: 12px;
+  margin: 12px 24px 32px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #23262f;
+}
+
+.receipt-form select,
+.receipt-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3a3d48;
+  background: #16171d;
+  color: #ffffff;
+}
+
+button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.error {
+  margin: 12px 24px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #4a1b1b;
+  color: #ffb4b4;
+}
