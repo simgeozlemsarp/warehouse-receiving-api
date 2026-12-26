@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Sort;
 
 @RestController          // 1: bu sınıf web isteklerine cevap verir
 public class HelloController {
@@ -27,7 +28,7 @@ public class HelloController {
     }
           @GetMapping("/products")
     public List<Product> getProducts() {
-            return productRepository.findAll();
+            return productRepository.findAll(Sort.by("id"));
     }
        
         @PostMapping("/products")

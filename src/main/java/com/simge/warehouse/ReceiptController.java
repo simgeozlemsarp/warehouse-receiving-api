@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Sort;
+
 
 @RestController
 @RequestMapping("/receipts")
@@ -26,7 +28,7 @@ public class ReceiptController {
 
     @GetMapping
     public List<Receipt> getReceipts() {
-        return receiptRepository.findAll();
+               return receiptRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
     @PostMapping
