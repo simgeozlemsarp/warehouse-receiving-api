@@ -1,0 +1,25 @@
+table {
+  width: calc(100% - 48px);
+  margin: 12px 24px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #2e303a;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.badge.danger {
+  background: #4a1b1b;
+  color: #ffb4b4;
+}
+
+.badge.success {
+  background: #173d2a;
+  color: #9be7bd;
+}

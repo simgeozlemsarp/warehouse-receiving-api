@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ProductTable from './ProductTable'
 import ReceiptTable from './ReceiptTable'
 import ReceiptForm from './ReceiptForm'
+import SummaryCards from './SummaryCards'
 
 function App() {
   const [products, setProducts] = useState([])
@@ -53,6 +54,7 @@ function App() {
     <div>
       <h1>Depo Mal Kabul</h1>
       {error && <p>{error}</p>}
+      <SummaryCards products={products} receipts={receipts} />
       <ProductTable products={products} />
       <ReceiptTable receipts={receipts} onApprove={approve} />
       <ReceiptForm products={products} onSave={addReceipt} />

@@ -19,7 +19,7 @@ function ReceiptTable({ receipts, onApprove }) {
               <td>{receipt.quantity}</td>
               <td>
                 {receipt.status === 'APPROVED'
-                  ? 'Onaylandı'
+                  ? <span className="badge success">Onaylandı</span>
                   : <button onClick={() => onApprove(receipt.id)}>Onayla</button>}
               </td>
             </tr>

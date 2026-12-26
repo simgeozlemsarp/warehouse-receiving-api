@@ -1,3 +1,6 @@
+import './Tables.css'
+
+const CRITICAL_STOCK = 30
 function ProductTable({ products }) {
   return (
     <div>
@@ -17,7 +20,11 @@ function ProductTable({ products }) {
               <td>{product.id}</td>
               <td>{product.name}</td>
               <td>{product.barcode}</td>
-              <td>{product.stock}</td>
+                            <td>
+                <span className={product.stock < CRITICAL_STOCK ? 'badge danger' : ''}>
+                  {product.stock}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>

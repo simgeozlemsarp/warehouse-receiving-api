@@ -1,0 +1,23 @@
+.cards {
+  display: flex;
+  gap: 16px;
+  margin: 24px;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 12px;
+  background: #23262f;
+}
+
+.card strong {
+  font-size: 32px;
+  color: #ffffff;
+}
+
+.card.warning {
+  background: #4a3410;
+}
